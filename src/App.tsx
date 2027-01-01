@@ -60,7 +60,7 @@ const social = [
   ['instagram', 'Instagram', configuredUrl(import.meta.env.VITE_NEXFIX_INSTAGRAM_URL)],
 ] as const
 
-const shell = 'mx-auto w-full max-w-[100rem] px-5 sm:px-8 lg:px-[2.75rem]'
+const shell = 'w-full px-5 sm:px-8 lg:px-[2.75rem]'
 const red = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#be0928] px-5 text-sm font-bold whitespace-nowrap text-white hover:bg-[#a60623] lg:min-h-0 lg:text-[.625rem]'
 const outline = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-current px-4 text-sm font-bold whitespace-nowrap hover:bg-[#18386212] lg:min-h-0 lg:text-[.575rem]'
 const dialogButton = 'inline-grid size-11 place-items-center rounded-full border border-[#c8d4e7] bg-white text-[#092146] hover:bg-[#e8eef8]'
@@ -217,7 +217,7 @@ export default function App() {
         </nav>
       </header>
     <main id="content">
-    <section className="relative isolate bg-[#091936] text-[#f8f8fc] lg:min-h-[21.8125rem]" id="home" tabIndex={-1}>
+    <section className="relative isolate bg-[#091936] text-[#f8f8fc] lg:min-h-[100svh]" id="home" tabIndex={-1}>
       <Photo file="hero" alt={c('Riyadh skyline and a construction site at dusk', 'أفق الرياض وموقع بناء وقت الغروب')} width={1920} height={640} eager className="absolute inset-0 -z-20 size-full object-cover object-[60%_center] lg:object-center" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#06142f_0%,#06142fea_16%,#071630c7_31%,#07163014_53%,transparent_80%),linear-gradient(180deg,#07163075,transparent_40%)] rtl:-scale-x-100 max-lg:bg-[linear-gradient(90deg,#06142ff0,#06142f87_70%,#06142f40)]" />
       <div className={`${shell} pb-16 pt-24 sm:pb-20 sm:pt-28 lg:pb-[2rem] lg:pt-[5.75rem]`}>
@@ -239,14 +239,14 @@ export default function App() {
         <div aria-hidden="true" className="absolute end-0 bottom-0 -z-10 hidden h-[7rem] w-[13rem] bg-[#062149] [clip-path:polygon(100%_10%,100%_100%,35%_100%)] lg:block rtl:-scale-x-100" />
         <div aria-hidden="true" className="absolute end-0 bottom-0 -z-10 hidden h-[7rem] w-[13rem] bg-[linear-gradient(120deg,#ff4b40,#ab092a)] [clip-path:polygon(100%_0%,100%_20%,49%_100%,36%_100%)] lg:block rtl:-scale-x-100" />
         <div aria-hidden="true" className="absolute end-0 bottom-0 -z-10 hidden h-[7rem] w-[13rem] bg-white [clip-path:polygon(100%_20%,100%_25%,53%_100%,49%_100%)] lg:block rtl:-scale-x-100" />
-        <div className={`${shell} py-8 lg:pt-[.96rem] lg:pb-[1.25rem]`}>
-          <div className="mb-4 grid items-center gap-3 lg:mb-[.55rem] lg:grid-cols-[37%_1fr] lg:gap-[.7rem]">
+        <div className={`${shell} py-10 sm:py-12 lg:py-[4rem]`}>
+          <div className="mb-6 grid items-center gap-4 lg:mb-[2rem] lg:grid-cols-[37%_1fr] lg:gap-[2rem]">
             <div><Eyebrow className="before:w-[1.85rem] lg:text-[.56rem]">{c('Our Business Divisions', 'قطاعات أعمالنا')}</Eyebrow><h2 className={`${title} mt-[.26rem] lg:text-[1.42rem]`}>{c('A Complete Ecosystem\nfor Growth & Success', 'منظومة متكاملة\nللنمو والنجاح')}</h2></div>
             <p className={`${body} max-w-[19rem] leading-[1.5]`}>{c('From digital solutions to construction, we provide integrated services to empower businesses and build a stronger future in Saudi Arabia.', 'من الحلول الرقمية إلى البناء، نقدم خدمات متكاملة لتمكين الأعمال وبناء مستقبل أقوى في المملكة العربية السعودية.')}</p>
           </div>
-          <ul className="grid gap-[.65rem] sm:grid-cols-2 lg:grid-cols-[1.02fr_.99fr_1.02fr] lg:gap-x-[.77rem] lg:gap-y-[.55rem]">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.02fr_.99fr_1.02fr] lg:gap-x-[1rem] lg:gap-y-[.85rem]">
             {divisions.map(([name, desc, alt], index) => <li key={name[0]} className="min-w-0">
-              <button type="button" onClick={() => setOverlay({ kind: 'division', index })} className="group grid h-full min-h-[5.4rem] w-full cursor-pointer grid-cols-[36%_1fr_auto] items-center gap-2 rounded-[.52rem] border border-[#e1e7f1] bg-[linear-gradient(135deg,#f9faff,#eef2fa)] pe-[.48rem] text-start shadow-[0_1px_6px_#28476d12] hover:border-[#9eb0cf] lg:h-[4.35rem] lg:min-h-0 lg:grid-cols-[42%_1fr_auto] lg:gap-[.68rem]">
+              <button type="button" onClick={() => setOverlay({ kind: 'division', index })} className="group grid h-full min-h-[7rem] w-full cursor-pointer grid-cols-[36%_1fr_auto] items-center gap-2 rounded-[.52rem] border border-[#e1e7f1] bg-[linear-gradient(135deg,#f9faff,#eef2fa)] pe-[.48rem] text-start shadow-[0_1px_6px_#28476d12] hover:border-[#9eb0cf] lg:h-[5.75rem] lg:min-h-0 lg:grid-cols-[42%_1fr_auto] lg:gap-[.68rem]">
                 <Photo file={tile(index)} width={380} height={212} alt={t(alt)} className="h-full min-h-0 w-full rounded-[.35rem] object-cover" />
                 <span className="min-w-0 py-1"><span className="block text-sm leading-[1.06] font-extrabold lg:text-[.72rem] lg:whitespace-pre-line">{t(name)}</span><span className="mt-[.22rem] block text-sm leading-[1.12] lg:text-[.655rem] lg:whitespace-pre-line">{t(desc)}</span></span>
                 <span className="grid size-[1rem] place-items-center rounded-full bg-[#092145] text-white group-hover:bg-[#be0928]"><Icon name="arrow" className="size-[.62rem] rtl:rotate-180" /></span>
@@ -255,12 +255,12 @@ export default function App() {
           </ul>
         </div>
       </section>
-      <section id="about" tabIndex={-1} className="relative isolate overflow-hidden bg-[#041d3f] text-white lg:min-h-[11.2rem]">
+      <section id="about" tabIndex={-1} className="relative isolate overflow-hidden bg-[#041d3f] text-white lg:min-h-[520px]">
         <Network />
-        <div className="pointer-events-none relative aspect-[2.3] bg-[#e3e9f4] lg:absolute lg:inset-y-0 lg:start-0 lg:aspect-auto lg:w-[33.7%] lg:[clip-path:polygon(0_0,83%_0,86%_8%,100%_100%,0_100%)] rtl:lg:[clip-path:polygon(17%_0,100%_0,100%_100%,0_100%,14%_8%)]">
+        <div className="pointer-events-none relative aspect-[1.8] bg-[#e3e9f4] lg:absolute lg:inset-y-0 lg:start-0 lg:aspect-auto lg:w-[33.7%] lg:[clip-path:polygon(0_0,83%_0,86%_8%,100%_100%,0_100%)] rtl:lg:[clip-path:polygon(17%_0,100%_0,100%_100%,0_100%,14%_8%)]">
           <Photo file="about" width={910} height={428} alt={c('Construction engineer surveying a site', 'مهندس يعاين موقع بناء')} className="size-full object-cover object-[39%_center] lg:[clip-path:polygon(0_0,82%_0,85%_9%,99%_100%,0_100%)] rtl:lg:[clip-path:polygon(18%_0,100%_0,100%_100%,1%_100%,15%_9%)]" />
         </div>
-        <div className={`${shell} grid gap-6 py-7 lg:min-h-[11.2rem] lg:grid-cols-[43%_57%] lg:items-center lg:gap-[.6rem] lg:ps-[34.65%] lg:pe-[2.2rem] lg:py-[1.05rem]`}>
+        <div className={`${shell} grid gap-8 py-10 lg:min-h-[520px] lg:grid-cols-[43%_57%] lg:items-center lg:gap-[16px] lg:ps-[34.65%] lg:pe-[2.2rem] lg:py-[56px]`}>
           <div className="relative">
             <Eyebrow className="font-medium text-[#f0dfc8]">{c('About NexFix', 'عن NexFix')}</Eyebrow>
             <h2 className={`${title} mt-[.28rem]`}>{c('Building a Stronger,\nSmarter Saudi Arabia', 'نبني سعودية أقوى وأكثر تطورًا')}</h2>
@@ -275,7 +275,7 @@ export default function App() {
         </div>
       </section>
       <section id="projects" tabIndex={-1} className="bg-[linear-gradient(144deg,#fbfcfe,#f0f3fa_68%,#fbfcfe)]">
-        <div className={`${shell} grid items-center gap-5 py-8 lg:min-h-[10rem] lg:grid-cols-[24.8%_1fr] lg:gap-[.55rem] lg:py-[1.3rem] lg:pe-[2.35rem]`}>
+        <div className={`${shell} grid items-center gap-6 py-10 sm:py-12 lg:min-h-[480px] lg:grid-cols-[24.8%_1fr] lg:gap-[16px] lg:py-[64px] lg:pe-[2.35rem]`}>
           <div>
             <Eyebrow>{c('Our Portfolio', 'أعمالنا المنجزة')}</Eyebrow>
             <h2 className={`${title} mt-[.23rem]`}>{c('Proven Expertise.\nReal Impact.', 'خبرة مثبتة.\nأثر ملموس.')}</h2>
@@ -284,7 +284,7 @@ export default function App() {
           </div>
           <ul aria-label={c('Project gallery', 'معرض المشاريع')} className="flex snap-x gap-2 overflow-x-auto rounded-md pb-2 lg:grid lg:grid-cols-5 lg:gap-[.46rem] lg:overflow-visible lg:rounded-none lg:pb-0">
             {projects.map((project, index) => <li key={project[0]} className="w-[55%] min-w-0 shrink-0 snap-start sm:w-[33%] lg:w-auto">
-              <button className="block aspect-[1.21] w-full cursor-pointer overflow-hidden rounded-[.42rem] focus-visible:outline-offset-[-3px]" type="button" onClick={() => setOverlay({ kind: 'project', index })}>
+              <button className="block aspect-[1.21] w-full cursor-pointer overflow-hidden rounded-[.42rem] focus-visible:outline-offset-[-3px] lg:aspect-[1.05]" type="button" onClick={() => setOverlay({ kind: 'project', index })}>
                 <Photo file={tile(11 + index)} alt={t(project)} width={380} height={212} className="size-full object-cover" />
               </button>
             </li>)}
@@ -294,15 +294,15 @@ export default function App() {
       <section id="capabilities" tabIndex={-1} className="relative isolate overflow-hidden border-y border-[#e8eef7] bg-[linear-gradient(55deg,#edf1fa,#f6f8fc_38%,#e8edf8)]">
         <Skyline className="absolute end-[-1.8rem] bottom-0 -z-10 hidden h-[7.25rem] w-[20%] opacity-50 lg:block rtl:-scale-x-100" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-white/25 [clip-path:polygon(0_0,24%_0,35%_100%,25%_100%,12%_25%,0_55%,0_30%,18%_10%,37%_33%,55%_0,65%_0,45%_100%,55%_100%,84%_0,91%_0,82%_100%,77%_100%,88%_0)]" />
-        <div className={`${shell} grid items-center gap-5 py-7 lg:min-h-[7.2rem] lg:grid-cols-[29%_1fr] lg:gap-0 lg:py-[.8rem] lg:pe-[3.4rem]`}>
+        <div className={`${shell} grid items-center gap-8 py-10 sm:py-12 lg:min-h-[338px] lg:grid-cols-[29%_1fr] lg:gap-0 lg:py-[56px] lg:pe-[3.4rem]`}>
           <div><Eyebrow className="before:w-[1.7rem]">{c('Our Capabilities', 'قدراتنا')}</Eyebrow><h2 className={`${title} mt-[.32rem] lg:text-[1.04rem]`}>{c('Innovation. Experience.\nExcellence.', 'ابتكار. خبرة.\nتميز.')}</h2><p className={`${body} mt-[.38rem] max-w-[13rem]`}>{c('Advanced technology, skilled workforce and comprehensive capabilities to deliver more.', 'تقنية متقدمة وكوادر ماهرة وقدرات متكاملة لتقديم المزيد.')}</p></div>
           <ul className="grid grid-cols-2 gap-y-4 sm:grid-cols-5 lg:gap-0">
-            {capabilities.map(([icon, label]) => <li key={icon} className="grid justify-items-center gap-2 border-[#ccd7e969] px-2 text-center not-first:border-s lg:gap-[.54rem]"><Icon name={icon} className="size-8 text-[#0a284e] lg:size-[1.7rem]" /><span className="text-sm leading-[1.16] font-medium whitespace-pre-line lg:text-[.67rem]">{t(label)}</span></li>)}
+            {capabilities.map(([icon, label]) => <li key={icon} className="grid justify-items-center gap-3 border-[#ccd7e969] px-2 text-center not-first:border-s lg:gap-[1rem]"><Icon name={icon} className="size-9 text-[#0a284e] lg:size-[2.1rem]" /><span className="text-sm leading-[1.16] font-medium whitespace-pre-line lg:text-[.67rem]">{t(label)}</span></li>)}
           </ul>
         </div>
       </section>
       <section id="partners" tabIndex={-1} className="bg-[#fdfdfe]">
-        <div className={`${shell} grid items-center gap-2 py-6 lg:min-h-[4.55rem] lg:grid-cols-[19.6%_1fr] lg:gap-[.45rem] lg:py-[.5rem]`}>
+        <div className={`${shell} grid items-center gap-4 py-8 sm:py-10 lg:min-h-[218px] lg:grid-cols-[19.6%_1fr] lg:gap-[16px] lg:py-[48px]`}>
           <div><Eyebrow>{c('Our Partners', 'شركاؤنا')}</Eyebrow><h2 className={`${title} mt-[.2rem] lg:text-[.9rem]`}>{c('Trusted by Leading\nOrganizations', 'محل ثقة المؤسسات الرائدة')}</h2></div>
           <div className="grid min-w-0 grid-cols-[auto_1fr_auto] items-center gap-2 lg:gap-[.35rem]">
             <button type="button" aria-label={c('Previous partner', 'الشريك السابق')} onClick={() => setPartnerStart((partnerStart + partners.length - 1) % partners.length)} className="group grid size-11 cursor-pointer place-items-center lg:size-[1.32rem]"><span className="grid size-[1.12rem] place-items-center rounded-full ring-[1.5px] ring-[#c7d1e4] group-hover:bg-[#e8eef9]"><Icon name="arrow" className="size-[.65rem] rotate-180 rtl:rotate-0" /></span></button>
@@ -319,7 +319,7 @@ export default function App() {
       <section className="relative isolate overflow-hidden border-b-2 border-[#c99749] bg-[#0a1c38] text-white">
         <Photo file="cta" alt={c('Riyadh skyline and a modern curved-roof building at dusk', 'أفق الرياض ومبنى حديث بسقف منحني وقت الغروب')} width={1536} height={428} className="absolute inset-0 -z-20 size-full object-cover object-[center_55%]" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#071630_0%,#071630e6_27%,#07163074_61%,#07163008)] rtl:-scale-x-100" />
-        <div className={`${shell} grid items-center gap-4 py-7 lg:min-h-[5.65rem] lg:grid-cols-[44%_1fr] lg:gap-[.5rem] lg:py-[.7rem]`}>
+        <div className={`${shell} grid items-center gap-6 py-10 sm:py-12 lg:min-h-[278px] lg:grid-cols-[44%_1fr] lg:gap-[16px] lg:py-[72px]`}>
           <div><h2 className="font-display text-2xl leading-tight font-extrabold tracking-[-.025em] lg:text-[1.35rem]">{c('Ready to Grow Together?', 'هل أنت مستعد للنمو معنا؟')}</h2><p className="mt-[.24rem] text-sm font-medium lg:text-[.71rem]">{c('Let’s build your next success story with NexFix.', 'لنصنع قصة نجاحك القادمة مع NexFix.')}</p></div>
           <div className="flex flex-wrap items-center gap-x-[1.35rem] gap-y-2">
             {primary('lg:h-[1.93rem] lg:px-[1.45rem]')}
@@ -330,7 +330,7 @@ export default function App() {
     </main>
     <footer id="contact" tabIndex={-1} className="bg-[#071630] text-white">
       <div className="border-b border-[#c99749]">
-        <div className={`${shell} grid grid-cols-2 gap-x-4 gap-y-5 py-7 sm:grid-cols-3 lg:min-h-[7.7rem] lg:grid-cols-[23%_16.4%_23.5%_20%_17.1%] lg:gap-0 lg:py-[1.07rem]`}>
+        <div className={`${shell} grid grid-cols-2 gap-x-5 gap-y-8 py-10 sm:grid-cols-3 lg:grid-cols-[1.2fr_.9fr_1.2fr_1fr_1fr] lg:gap-x-[1rem] lg:gap-y-8 lg:py-[58px]`}>
           <div className="col-span-2 sm:col-span-1 lg:pt-[.35rem]">
             <a href="#home" onClick={() => goTo('home')} aria-label={c('NexFix home', 'NexFix الرئيسية')} className="inline-flex"><Wordmark /></a><p className="mt-[.12rem] text-sm lg:text-[.65rem]">{c('Building Tomorrow Together', 'نبني الغد معًا')}</p>
           </div>
