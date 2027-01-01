@@ -160,9 +160,25 @@ export default function App() {
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr'
   }, [language])
   useEffect(() => {
-    const followHash = () => setActive(window.location.hash.slice(1) || 'home')
-    window.addEventListener('hashchange', followHash)
-    return () => window.removeEventListener('hashchange', followHash)
+    const sectionIds = nav.map(([id]) => id)
+    const updateActiveSection = () => {
+      const marker = window.scrollY + 64 + window.innerHeight * 0.28
+      let current = 'home'
+      for (const id of sectionIds) {
+        const section = document.getElementById(id)
+        if (section && section.getBoundingClientRect().top + window.scrollY <= marker) current = id
+      }
+      setActive(current)
+    }
+    updateActiveSection()
+    window.addEventListener('scroll', updateActiveSection, { passive: true })
+    window.addEventListener('resize', updateActiveSection)
+    window.addEventListener('hashchange', updateActiveSection)
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection)
+      window.removeEventListener('resize', updateActiveSection)
+      window.removeEventListener('hashchange', updateActiveSection)
+    }
   }, [])
   useEffect(() => {
     if (isDialogOpen && panel.current && !panel.current.open) panel.current.showModal()
@@ -217,10 +233,10 @@ export default function App() {
         </nav>
       </header>
     <main id="content">
-    <section className="relative isolate bg-[#091936] text-[#f8f8fc] lg:min-h-[100svh]" id="home" tabIndex={-1}>
+    <section className="relative isolate min-h-svh bg-[#091936] text-[#f8f8fc]" id="home" tabIndex={-1}>
       <Photo file="hero" alt={c('Riyadh skyline and a construction site at dusk', 'أفق الرياض وموقع بناء وقت الغروب')} width={1920} height={640} eager className="absolute inset-0 -z-20 size-full object-cover object-[60%_center] lg:object-center" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#06142f_0%,#06142fea_16%,#071630c7_31%,#07163014_53%,transparent_80%),linear-gradient(180deg,#07163075,transparent_40%)] rtl:-scale-x-100 max-lg:bg-[linear-gradient(90deg,#06142ff0,#06142f87_70%,#06142f40)]" />
-      <div className={`${shell} pb-16 pt-24 sm:pb-20 sm:pt-28 lg:pb-[2rem] lg:pt-[5.75rem]`}>
+      <div className={`${shell} pb-16 pt-28 sm:pb-20 sm:pt-32 lg:pb-[2rem] lg:pt-[6.75rem]`}>
         <Eyebrow className="text-[#f3e0ca] before:w-[1.85rem] lg:text-[.61rem]">{c('NexFix Group', 'مجموعة NexFix')}</Eyebrow>
         <h1 className="mt-[.34rem] font-display text-[clamp(2rem,6.1vw,3.35rem)] leading-[.98] font-extrabold tracking-[-.02em] whitespace-pre-line lg:text-[2.24rem]">{c('NexFix – One Group.\nMultiple Solutions.', 'NexFix – مجموعة واحدة.\nحلول متعددة.')}</h1>
         <p className="mt-[.44rem] font-display text-xl leading-tight font-extrabold tracking-[-.02em] text-[#f8bd58] lg:text-[1.43rem]">{c('Built for Business in Saudi Arabia.', 'صُممت للأعمال في المملكة العربية السعودية.')}</p>
@@ -274,8 +290,8 @@ export default function App() {
           </dl>
         </div>
       </section>
-      <section id="projects" tabIndex={-1} className="bg-[linear-gradient(144deg,#fbfcfe,#f0f3fa_68%,#fbfcfe)]">
-        <div className={`${shell} grid items-center gap-6 py-10 sm:py-12 lg:min-h-[480px] lg:grid-cols-[24.8%_1fr] lg:gap-[16px] lg:py-[64px] lg:pe-[2.35rem]`}>
+      <section id="projects" tabIndex={-1} className="scroll-mt-16 bg-[linear-gradient(144deg,#fbfcfe,#f0f3fa_68%,#fbfcfe)]">
+        <div className={`${shell} grid items-center gap-6 py-10 sm:py-12 lg:min-h-[560px] lg:grid-cols-[24.8%_1fr] lg:gap-[2rem] lg:py-[5rem] lg:pe-[2.35rem]`}>
           <div>
             <Eyebrow>{c('Our Portfolio', 'أعمالنا المنجزة')}</Eyebrow>
             <h2 className={`${title} mt-[.23rem]`}>{c('Proven Expertise.\nReal Impact.', 'خبرة مثبتة.\nأثر ملموس.')}</h2>
@@ -284,42 +300,42 @@ export default function App() {
           </div>
           <ul aria-label={c('Project gallery', 'معرض المشاريع')} className="flex snap-x gap-2 overflow-x-auto rounded-md pb-2 lg:grid lg:grid-cols-5 lg:gap-[.46rem] lg:overflow-visible lg:rounded-none lg:pb-0">
             {projects.map((project, index) => <li key={project[0]} className="w-[55%] min-w-0 shrink-0 snap-start sm:w-[33%] lg:w-auto">
-              <button className="block aspect-[1.21] w-full cursor-pointer overflow-hidden rounded-[.42rem] focus-visible:outline-offset-[-3px] lg:aspect-[1.05]" type="button" onClick={() => setOverlay({ kind: 'project', index })}>
+              <button className="block h-[13rem] w-full cursor-pointer overflow-hidden rounded-[.42rem] focus-visible:outline-offset-[-3px] sm:h-[15rem] lg:h-[17rem]" type="button" onClick={() => setOverlay({ kind: 'project', index })}>
                 <Photo file={tile(11 + index)} alt={t(project)} width={380} height={212} className="size-full object-cover" />
               </button>
             </li>)}
           </ul>
         </div>
       </section>
-      <section id="capabilities" tabIndex={-1} className="relative isolate overflow-hidden border-y border-[#e8eef7] bg-[linear-gradient(55deg,#edf1fa,#f6f8fc_38%,#e8edf8)]">
+      <section id="capabilities" tabIndex={-1} className="relative isolate scroll-mt-16 overflow-hidden border-y border-[#e8eef7] bg-[linear-gradient(55deg,#edf1fa,#f6f8fc_38%,#e8edf8)]">
         <Skyline className="absolute end-[-1.8rem] bottom-0 -z-10 hidden h-[7.25rem] w-[20%] opacity-50 lg:block rtl:-scale-x-100" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-white/25 [clip-path:polygon(0_0,24%_0,35%_100%,25%_100%,12%_25%,0_55%,0_30%,18%_10%,37%_33%,55%_0,65%_0,45%_100%,55%_100%,84%_0,91%_0,82%_100%,77%_100%,88%_0)]" />
-        <div className={`${shell} grid items-center gap-8 py-10 sm:py-12 lg:min-h-[338px] lg:grid-cols-[29%_1fr] lg:gap-0 lg:py-[56px] lg:pe-[3.4rem]`}>
+        <div className={`${shell} grid items-center gap-8 py-10 sm:py-12 lg:min-h-[410px] lg:grid-cols-[29%_1fr] lg:gap-0 lg:py-[4.5rem] lg:pe-[3.4rem]`}>
           <div><Eyebrow className="before:w-[1.7rem]">{c('Our Capabilities', 'قدراتنا')}</Eyebrow><h2 className={`${title} mt-[.32rem] lg:text-[1.04rem]`}>{c('Innovation. Experience.\nExcellence.', 'ابتكار. خبرة.\nتميز.')}</h2><p className={`${body} mt-[.38rem] max-w-[13rem]`}>{c('Advanced technology, skilled workforce and comprehensive capabilities to deliver more.', 'تقنية متقدمة وكوادر ماهرة وقدرات متكاملة لتقديم المزيد.')}</p></div>
-          <ul className="grid grid-cols-2 gap-y-4 sm:grid-cols-5 lg:gap-0">
-            {capabilities.map(([icon, label]) => <li key={icon} className="grid justify-items-center gap-3 border-[#ccd7e969] px-2 text-center not-first:border-s lg:gap-[1rem]"><Icon name={icon} className="size-9 text-[#0a284e] lg:size-[2.1rem]" /><span className="text-sm leading-[1.16] font-medium whitespace-pre-line lg:text-[.67rem]">{t(label)}</span></li>)}
+          <ul className="grid grid-cols-2 gap-y-7 sm:grid-cols-5 lg:gap-0">
+            {capabilities.map(([icon, label]) => <li key={icon} className="grid min-h-[7rem] content-center justify-items-center gap-4 border-[#ccd7e969] px-2 py-3 text-center not-first:border-s lg:min-h-[9rem] lg:gap-[1.2rem]"><Icon name={icon} className="size-9 text-[#0a284e] lg:size-[2.1rem]" /><span className="text-sm leading-[1.16] font-medium whitespace-pre-line lg:text-[.67rem]">{t(label)}</span></li>)}
           </ul>
         </div>
       </section>
-      <section id="partners" tabIndex={-1} className="bg-[#fdfdfe]">
-        <div className={`${shell} grid items-center gap-4 py-8 sm:py-10 lg:min-h-[218px] lg:grid-cols-[19.6%_1fr] lg:gap-[16px] lg:py-[48px]`}>
+      <section id="partners" tabIndex={-1} className="scroll-mt-16 bg-[#fdfdfe]">
+        <div className={`${shell} grid items-center gap-4 py-8 sm:py-10 lg:min-h-[270px] lg:grid-cols-[19.6%_1fr] lg:gap-[1.5rem] lg:py-[4rem]`}>
           <div><Eyebrow>{c('Our Partners', 'شركاؤنا')}</Eyebrow><h2 className={`${title} mt-[.2rem] lg:text-[.9rem]`}>{c('Trusted by Leading\nOrganizations', 'محل ثقة المؤسسات الرائدة')}</h2></div>
           <div className="grid min-w-0 grid-cols-[auto_1fr_auto] items-center gap-2 lg:gap-[.35rem]">
             <button type="button" aria-label={c('Previous partner', 'الشريك السابق')} onClick={() => setPartnerStart((partnerStart + partners.length - 1) % partners.length)} className="group grid size-11 cursor-pointer place-items-center lg:size-[1.32rem]"><span className="grid size-[1.12rem] place-items-center rounded-full ring-[1.5px] ring-[#c7d1e4] group-hover:bg-[#e8eef9]"><Icon name="arrow" className="size-[.65rem] rotate-180 rtl:rotate-0" /></span></button>
             <ul className="grid min-w-0 grid-cols-2 items-center overflow-hidden min-[500px]:grid-cols-3 sm:grid-cols-4 lg:grid-cols-6">
               {partners.map((_, index) => {
                 const name = partners[(partnerStart + index) % partners.length]
-                return <li key={name} className="grid place-items-center border-[#edf0f7] not-first:border-s max-[499px]:nth-[n+3]:hidden min-[500px]:max-sm:nth-[n+4]:hidden sm:max-lg:nth-[n+5]:hidden"><PartnerMark name={name} /></li>
+                return <li key={name} className="grid min-h-[4.8rem] place-items-center border-[#edf0f7] py-3 not-first:border-s max-[499px]:nth-[n+3]:hidden min-[500px]:max-sm:nth-[n+4]:hidden sm:max-lg:nth-[n+5]:hidden"><PartnerMark name={name} /></li>
               })}
             </ul>
             <button type="button" aria-label={c('Next partner', 'الشريك التالي')} onClick={() => setPartnerStart((partnerStart + 1) % partners.length)} className="group grid size-11 cursor-pointer place-items-center lg:size-[1.32rem]"><span className="grid size-[1.12rem] place-items-center rounded-full ring-[1.5px] ring-[#c7d1e4] group-hover:bg-[#e8eef9]"><Icon name="arrow" className="size-[.65rem] rtl:rotate-180" /></span></button>
           </div>
         </div>
       </section>
-      <section className="relative isolate overflow-hidden border-b-2 border-[#c99749] bg-[#0a1c38] text-white">
+      <section id="contact" tabIndex={-1} className="relative isolate scroll-mt-16 overflow-hidden border-b-2 border-[#c99749] bg-[#0a1c38] text-white">
         <Photo file="cta" alt={c('Riyadh skyline and a modern curved-roof building at dusk', 'أفق الرياض ومبنى حديث بسقف منحني وقت الغروب')} width={1536} height={428} className="absolute inset-0 -z-20 size-full object-cover object-[center_55%]" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#071630_0%,#071630e6_27%,#07163074_61%,#07163008)] rtl:-scale-x-100" />
-        <div className={`${shell} grid items-center gap-6 py-10 sm:py-12 lg:min-h-[278px] lg:grid-cols-[44%_1fr] lg:gap-[16px] lg:py-[72px]`}>
+        <div className={`${shell} grid items-center gap-6 py-10 sm:py-12 lg:min-h-[340px] lg:grid-cols-[44%_1fr] lg:gap-[1.5rem] lg:py-[5rem]`}>
           <div><h2 className="font-display text-2xl leading-tight font-extrabold tracking-[-.025em] lg:text-[1.35rem]">{c('Ready to Grow Together?', 'هل أنت مستعد للنمو معنا؟')}</h2><p className="mt-[.24rem] text-sm font-medium lg:text-[.71rem]">{c('Let’s build your next success story with NexFix.', 'لنصنع قصة نجاحك القادمة مع NexFix.')}</p></div>
           <div className="flex flex-wrap items-center gap-x-[1.35rem] gap-y-2">
             {primary('lg:h-[1.93rem] lg:px-[1.45rem]')}
@@ -328,33 +344,33 @@ export default function App() {
         </div>
       </section>
     </main>
-    <footer id="contact" tabIndex={-1} className="bg-[#071630] text-white">
+    <footer className="bg-[#071630] text-white">
       <div className="border-b border-[#c99749]">
-        <div className={`${shell} grid grid-cols-2 gap-x-5 gap-y-8 py-10 sm:grid-cols-3 lg:grid-cols-[1.2fr_.9fr_1.2fr_1fr_1fr] lg:gap-x-[1rem] lg:gap-y-8 lg:py-[58px]`}>
-          <div className="col-span-2 sm:col-span-1 lg:pt-[.35rem]">
-            <a href="#home" onClick={() => goTo('home')} aria-label={c('NexFix home', 'NexFix الرئيسية')} className="inline-flex"><Wordmark /></a><p className="mt-[.12rem] text-sm lg:text-[.65rem]">{c('Building Tomorrow Together', 'نبني الغد معًا')}</p>
+        <div className={`${shell} grid grid-cols-2 gap-x-5 gap-y-8 py-10 sm:grid-cols-3 lg:grid-cols-[1.3fr_.9fr_1.2fr_.95fr_1.1fr] lg:gap-x-0 lg:gap-y-8 lg:py-[3.7rem]`}>
+          <div className="col-span-2 sm:col-span-1 lg:pe-[1.4rem] lg:pt-[.35rem]">
+            <a href="#home" onClick={() => goTo('home')} aria-label={c('NexFix home', 'NexFix الرئيسية')} className="inline-flex"><Wordmark /></a><p className="mt-3 max-w-[12rem] text-sm leading-relaxed text-white/70 lg:mt-[.7rem] lg:text-[.58rem]">{c('Building Tomorrow Together', 'نبني الغد معًا')}</p>
           </div>
-          <div className="flex flex-col items-start border-[#78839a] lg:border-s lg:ps-[2.15rem]">
+          <div className="flex flex-col items-start border-[#78839a]/35 lg:border-s lg:ps-[1.4rem]">
             <h2 className="mb-[.4rem] text-sm font-bold lg:text-[.63rem]">{c('Quick Links', 'روابط سريعة')}</h2>
-            {[nav[0], nav[1], nav[2], nav[6]].map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => goTo(id)} className="flex min-h-11 items-center text-sm hover:underline lg:min-h-[1.08rem] lg:text-[.56rem]">{t(label)}</a>)}
+            {[nav[0], nav[1], nav[2], nav[6]].map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => goTo(id)} className="flex min-h-11 items-center text-sm text-white/75 transition-colors hover:text-[#f0b750] lg:min-h-[1.08rem] lg:text-[.56rem]">{t(label)}</a>)}
           </div>
-          <div className="flex flex-col items-start border-[#78839a] lg:border-s lg:ps-[2.1rem]">
+          <div className="flex flex-col items-start border-[#78839a]/35 lg:border-s lg:ps-[1.4rem]">
             <h2 className="mb-[.4rem] text-sm font-bold lg:text-[.63rem]">{c('Our Divisions', 'قطاعاتنا')}</h2>
-            {divisions.slice(0, 3).map(([name], index) => <button type="button" key={name[0]} onClick={() => setOverlay({ kind: 'division', index })} className="flex min-h-11 cursor-pointer items-center text-start text-sm hover:underline lg:min-h-[1.08rem] lg:text-[.56rem]">{t(name).replace('\n', ' ')}</button>)}
-            <a href="#business" onClick={() => goTo('business')} className="flex min-h-11 items-center text-sm hover:underline lg:min-h-[1.08rem] lg:text-[.56rem]">{c('And More...', 'والمزيد...')}</a>
+            {divisions.slice(0, 3).map(([name], index) => <button type="button" key={name[0]} onClick={() => setOverlay({ kind: 'division', index })} className="flex min-h-11 cursor-pointer items-center text-start text-sm text-white/75 transition-colors hover:text-[#f0b750] lg:min-h-[1.08rem] lg:text-[.56rem]">{t(name).replace('\n', ' ')}</button>)}
+            <a href="#business" onClick={() => goTo('business')} className="flex min-h-11 items-center text-sm text-white/75 transition-colors hover:text-[#f0b750] lg:min-h-[1.08rem] lg:text-[.56rem]">{c('And More...', 'والمزيد...')}</a>
           </div>
-          <div className="border-[#78839a] lg:border-s lg:ps-[2.1rem]">
+          <div className="border-[#78839a]/35 lg:border-s lg:ps-[1.4rem]">
             <h2 className="mb-[.5rem] text-sm font-bold lg:text-[.63rem]">{c('Stay Connected', 'ابقَ على تواصل')}</h2>
             <ul className="flex flex-wrap items-center gap-[.55rem]">
-              {social.map(([icon, name, url]) => <li key={icon}>{url ? <a href={url} aria-label={name} className="grid size-11 place-items-center lg:size-[1rem]"><Icon name={icon} className="size-4 lg:size-[.92rem]" /></a> : <span role="img" aria-label={`${name} — ${c('link unavailable', 'الرابط غير متوفر')}`}><Icon name={icon} className="size-4 lg:size-[.92rem]" /></span>}</li>)}
+              {social.map(([icon, name, url]) => <li key={icon}>{url ? <a href={url} aria-label={name} className="grid size-11 place-items-center rounded-full text-white/80 transition-colors hover:bg-white/10 hover:text-[#f0b750] lg:size-[1.65rem]"><Icon name={icon} className="size-4 lg:size-[.92rem]" /></a> : <span role="img" aria-label={`${name} — ${c('link unavailable', 'الرابط غير متوفر')}`}><Icon name={icon} className="size-4 lg:size-[.92rem]" /></span>}</li>)}
             </ul>
           </div>
-          <div className="flex flex-col items-start justify-between gap-3 border-[#78839a] lg:h-[3.9rem] lg:items-end lg:border-s">
-            {languageButton()}<small className="text-xs lg:text-[.46rem]">© {new Date().getFullYear()} NexFix. {c('All rights reserved.', 'جميع الحقوق محفوظة.')}</small>
+          <div className="flex flex-col items-start justify-between gap-3 border-[#78839a]/35 lg:min-h-[4.4rem] lg:items-end lg:border-s lg:ps-[1.4rem]">
+            {languageButton()}<small className="text-xs leading-relaxed text-white/60 lg:text-right lg:text-[.48rem]">© {new Date().getFullYear()} NexFix. {c('All rights reserved.', 'جميع الحقوق محفوظة.')}</small>
           </div>
         </div>
       </div>
-      <div aria-hidden="true" className="h-[1.4rem] lg:h-[2.05rem]" />
+      <div aria-hidden="true" className="h-[1rem] border-t border-white/[.06] lg:h-[1.25rem]" />
     </footer>
     <dialog ref={panel} aria-labelledby="dialog-title" onClose={closeDialog} onClick={(event) => { if (event.target === event.currentTarget) closeDialog() }} onKeyDown={(event) => {
       if (overlay?.kind !== 'project') return
