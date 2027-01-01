@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Roboto:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Roboto', Arial, sans-serif;
+  --font-display: 'Inter', 'Roboto', Arial, sans-serif;
+  --font-arabic: 'Noto Sans Arabic', 'Roboto', sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #092146;
+    scroll-behavior: smooth;
+  }
+
+  @media (min-width: 64rem) {
+    html { font-size: clamp(16px, 1.5625vw, 26px); }
+  }
+
+  [dir='rtl'] { --font-display: var(--font-arabic); }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
