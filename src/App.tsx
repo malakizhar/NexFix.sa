@@ -162,20 +162,24 @@ export default function App() {
   useEffect(() => {
     const sectionIds = nav.map(([id]) => id)
     const updateActiveSection = () => {
-      const marker = window.scrollY + 64 + window.innerHeight * 0.28
-      let current = 'home'
-      for (const id of sectionIds) {
-        const section = document.getElementById(id)
-        if (section && section.getBoundingClientRect().top + window.scrollY <= marker) current = id
-      }
-      setActive(current)
+      const marker = 64 + window.innerHeight * 0.28
+      const sections = sectionIds.flatMap((id) => {
+        const element = document.getElementById(id)
+        return element ? [{ id, element, rect: element.getBoundingClientRect() }] : []
+      })
+      const current = sections.find(({ rect }) => rect.top <= marker && rect.bottom > marker)
+        ?? sections.filter(({ rect }) => rect.top <= marker).at(-1)
+        ?? sections[0]
+      if (current) setActive(current.id)
     }
     updateActiveSection()
     window.addEventListener('scroll', updateActiveSection, { passive: true })
+    window.addEventListener('scrollend', updateActiveSection)
     window.addEventListener('resize', updateActiveSection)
     window.addEventListener('hashchange', updateActiveSection)
     return () => {
       window.removeEventListener('scroll', updateActiveSection)
+      window.removeEventListener('scrollend', updateActiveSection)
       window.removeEventListener('resize', updateActiveSection)
       window.removeEventListener('hashchange', updateActiveSection)
     }
@@ -236,7 +240,7 @@ export default function App() {
     <section className="relative isolate min-h-svh bg-[#091936] text-[#f8f8fc]" id="home" tabIndex={-1}>
       <Photo file="hero" alt={c('Riyadh skyline and a construction site at dusk', 'أفق الرياض وموقع بناء وقت الغروب')} width={1920} height={640} eager className="absolute inset-0 -z-20 size-full object-cover object-[60%_center] lg:object-center" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#06142f_0%,#06142fea_16%,#071630c7_31%,#07163014_53%,transparent_80%),linear-gradient(180deg,#07163075,transparent_40%)] rtl:-scale-x-100 max-lg:bg-[linear-gradient(90deg,#06142ff0,#06142f87_70%,#06142f40)]" />
-      <div className={`${shell} pb-16 pt-28 sm:pb-20 sm:pt-32 lg:pb-[2rem] lg:pt-[6.75rem]`}>
+      <div className={`${shell} pb-16 pt-32 sm:pb-20 sm:pt-36 lg:pb-[2rem] lg:pt-[7.5rem]`}>
         <Eyebrow className="text-[#f3e0ca] before:w-[1.85rem] lg:text-[.61rem]">{c('NexFix Group', 'مجموعة NexFix')}</Eyebrow>
         <h1 className="mt-[.34rem] font-display text-[clamp(2rem,6.1vw,3.35rem)] leading-[.98] font-extrabold tracking-[-.02em] whitespace-pre-line lg:text-[2.24rem]">{c('NexFix – One Group.\nMultiple Solutions.', 'NexFix – مجموعة واحدة.\nحلول متعددة.')}</h1>
         <p className="mt-[.44rem] font-display text-xl leading-tight font-extrabold tracking-[-.02em] text-[#f8bd58] lg:text-[1.43rem]">{c('Built for Business in Saudi Arabia.', 'صُممت للأعمال في المملكة العربية السعودية.')}</p>
@@ -318,59 +322,66 @@ export default function App() {
         </div>
       </section>
       <section id="partners" tabIndex={-1} className="scroll-mt-16 bg-[#fdfdfe]">
-        <div className={`${shell} grid items-center gap-4 py-8 sm:py-10 lg:min-h-[270px] lg:grid-cols-[19.6%_1fr] lg:gap-[1.5rem] lg:py-[4rem]`}>
+        <div className={`${shell} grid items-center gap-4 py-8 sm:py-10 lg:min-h-[310px] lg:grid-cols-[19.6%_1fr] lg:gap-[1.5rem] lg:py-[4.5rem]`}>
           <div><Eyebrow>{c('Our Partners', 'شركاؤنا')}</Eyebrow><h2 className={`${title} mt-[.2rem] lg:text-[.9rem]`}>{c('Trusted by Leading\nOrganizations', 'محل ثقة المؤسسات الرائدة')}</h2></div>
           <div className="grid min-w-0 grid-cols-[auto_1fr_auto] items-center gap-2 lg:gap-[.35rem]">
             <button type="button" aria-label={c('Previous partner', 'الشريك السابق')} onClick={() => setPartnerStart((partnerStart + partners.length - 1) % partners.length)} className="group grid size-11 cursor-pointer place-items-center lg:size-[1.32rem]"><span className="grid size-[1.12rem] place-items-center rounded-full ring-[1.5px] ring-[#c7d1e4] group-hover:bg-[#e8eef9]"><Icon name="arrow" className="size-[.65rem] rotate-180 rtl:rotate-0" /></span></button>
             <ul className="grid min-w-0 grid-cols-2 items-center overflow-hidden min-[500px]:grid-cols-3 sm:grid-cols-4 lg:grid-cols-6">
               {partners.map((_, index) => {
                 const name = partners[(partnerStart + index) % partners.length]
-                return <li key={name} className="grid min-h-[4.8rem] place-items-center border-[#edf0f7] py-3 not-first:border-s max-[499px]:nth-[n+3]:hidden min-[500px]:max-sm:nth-[n+4]:hidden sm:max-lg:nth-[n+5]:hidden"><PartnerMark name={name} /></li>
+                return <li key={name} className="grid min-h-[5.4rem] place-items-center border-[#edf0f7] py-3 not-first:border-s max-[499px]:nth-[n+3]:hidden min-[500px]:max-sm:nth-[n+4]:hidden sm:max-lg:nth-[n+5]:hidden"><PartnerMark name={name} /></li>
               })}
             </ul>
             <button type="button" aria-label={c('Next partner', 'الشريك التالي')} onClick={() => setPartnerStart((partnerStart + 1) % partners.length)} className="group grid size-11 cursor-pointer place-items-center lg:size-[1.32rem]"><span className="grid size-[1.12rem] place-items-center rounded-full ring-[1.5px] ring-[#c7d1e4] group-hover:bg-[#e8eef9]"><Icon name="arrow" className="size-[.65rem] rtl:rotate-180" /></span></button>
           </div>
         </div>
       </section>
-      <section id="contact" tabIndex={-1} className="relative isolate scroll-mt-16 overflow-hidden border-b-2 border-[#c99749] bg-[#0a1c38] text-white">
+      <section id="contact" tabIndex={-1} className="relative isolate scroll-mt-16 overflow-hidden bg-[#0a1c38] text-white">
         <Photo file="cta" alt={c('Riyadh skyline and a modern curved-roof building at dusk', 'أفق الرياض ومبنى حديث بسقف منحني وقت الغروب')} width={1536} height={428} className="absolute inset-0 -z-20 size-full object-cover object-[center_55%]" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#071630_0%,#071630e6_27%,#07163074_61%,#07163008)] rtl:-scale-x-100" />
-        <div className={`${shell} grid items-center gap-6 py-10 sm:py-12 lg:min-h-[340px] lg:grid-cols-[44%_1fr] lg:gap-[1.5rem] lg:py-[5rem]`}>
+        <div className={`${shell} py-10 sm:py-12 lg:py-[4.5rem]`}>
+          <div className="grid items-center gap-6 rounded-xl border border-white/15 bg-[#071630]/55 px-5 py-7 shadow-[0_18px_50px_#02091655] backdrop-blur-[2px] sm:px-8 sm:py-9 lg:min-h-[250px] lg:grid-cols-[44%_1fr] lg:gap-[1.5rem] lg:px-10 lg:py-10">
           <div><h2 className="font-display text-2xl leading-tight font-extrabold tracking-[-.025em] lg:text-[1.35rem]">{c('Ready to Grow Together?', 'هل أنت مستعد للنمو معنا؟')}</h2><p className="mt-[.24rem] text-sm font-medium lg:text-[.71rem]">{c('Let’s build your next success story with NexFix.', 'لنصنع قصة نجاحك القادمة مع NexFix.')}</p></div>
           <div className="flex flex-wrap items-center gap-x-[1.35rem] gap-y-2">
             {primary('lg:h-[1.93rem] lg:px-[1.45rem]')}
             {whatsapp ? <a href={whatsapp} className="inline-flex min-h-11 items-center gap-[.45rem] text-sm font-bold lg:text-[.6rem]"><span className="grid size-[1.9rem] place-items-center rounded-full border border-white bg-[#0b4d46]/70"><Icon name="whatsapp" className="size-[.97rem]" /></span>{c('Chat on WhatsApp', 'تحدث عبر واتساب')}</a> : unavailable(c('Chat on WhatsApp', 'تحدث عبر واتساب'), 'whatsapp')}
           </div>
+          </div>
         </div>
       </section>
     </main>
     <footer className="bg-[#071630] text-white">
-      <div className="border-b border-[#c99749]">
-        <div className={`${shell} grid grid-cols-2 gap-x-5 gap-y-8 py-10 sm:grid-cols-3 lg:grid-cols-[1.3fr_.9fr_1.2fr_.95fr_1.1fr] lg:gap-x-0 lg:gap-y-8 lg:py-[3.7rem]`}>
-          <div className="col-span-2 sm:col-span-1 lg:pe-[1.4rem] lg:pt-[.35rem]">
-            <a href="#home" onClick={() => goTo('home')} aria-label={c('NexFix home', 'NexFix الرئيسية')} className="inline-flex"><Wordmark /></a><p className="mt-3 max-w-[12rem] text-sm leading-relaxed text-white/70 lg:mt-[.7rem] lg:text-[.58rem]">{c('Building Tomorrow Together', 'نبني الغد معًا')}</p>
+      <div className={`${shell} pt-9 pb-5 sm:pt-11 lg:pt-[3rem]`}>
+        <div className="flex flex-col gap-5 border-b border-white/10 pb-6 sm:flex-row sm:items-end sm:justify-between lg:pb-[1.65rem]">
+          <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-5">
+            <a href="#home" onClick={() => goTo('home')} aria-label={c('NexFix home', 'NexFix الرئيسية')} className="inline-flex"><Wordmark /></a>
+            <span aria-hidden="true" className="hidden h-6 w-px bg-white/20 sm:block" />
+            <p className="text-sm leading-relaxed text-white/70 lg:text-[.6rem]">{c('Building Tomorrow Together', 'نبني الغد معًا')}</p>
           </div>
-          <div className="flex flex-col items-start border-[#78839a]/35 lg:border-s lg:ps-[1.4rem]">
-            <h2 className="mb-[.4rem] text-sm font-bold lg:text-[.63rem]">{c('Quick Links', 'روابط سريعة')}</h2>
-            {[nav[0], nav[1], nav[2], nav[6]].map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => goTo(id)} className="flex min-h-11 items-center text-sm text-white/75 transition-colors hover:text-[#f0b750] lg:min-h-[1.08rem] lg:text-[.56rem]">{t(label)}</a>)}
+          {languageButton()}
+        </div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 py-7 sm:grid-cols-3 sm:gap-x-5 sm:py-8 lg:gap-x-0 lg:py-[2.1rem]">
+          <div className="flex flex-col items-start sm:pe-4 lg:pe-[1.5rem]">
+            <h2 className="mb-2 text-sm font-bold lg:mb-[.55rem] lg:text-[.63rem]">{c('Quick Links', 'روابط سريعة')}</h2>
+            {[nav[0], nav[1], nav[2], nav[6]].map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => goTo(id)} className="flex min-h-10 items-center text-sm text-white/70 transition-colors hover:text-[#f0b750] lg:min-h-[1.25rem] lg:text-[.56rem]">{t(label)}</a>)}
           </div>
-          <div className="flex flex-col items-start border-[#78839a]/35 lg:border-s lg:ps-[1.4rem]">
-            <h2 className="mb-[.4rem] text-sm font-bold lg:text-[.63rem]">{c('Our Divisions', 'قطاعاتنا')}</h2>
-            {divisions.slice(0, 3).map(([name], index) => <button type="button" key={name[0]} onClick={() => setOverlay({ kind: 'division', index })} className="flex min-h-11 cursor-pointer items-center text-start text-sm text-white/75 transition-colors hover:text-[#f0b750] lg:min-h-[1.08rem] lg:text-[.56rem]">{t(name).replace('\n', ' ')}</button>)}
-            <a href="#business" onClick={() => goTo('business')} className="flex min-h-11 items-center text-sm text-white/75 transition-colors hover:text-[#f0b750] lg:min-h-[1.08rem] lg:text-[.56rem]">{c('And More...', 'والمزيد...')}</a>
+          <div className="flex flex-col items-start border-white/10 sm:border-s sm:ps-5 lg:ps-[1.5rem]">
+            <h2 className="mb-2 text-sm font-bold lg:mb-[.55rem] lg:text-[.63rem]">{c('Our Divisions', 'قطاعاتنا')}</h2>
+            {divisions.slice(0, 3).map(([name], index) => <button type="button" key={name[0]} onClick={() => setOverlay({ kind: 'division', index })} className="flex min-h-10 cursor-pointer items-center text-start text-sm text-white/70 transition-colors hover:text-[#f0b750] lg:min-h-[1.25rem] lg:text-[.56rem]">{t(name).replace('\n', ' ')}</button>)}
+            <a href="#business" onClick={() => goTo('business')} className="flex min-h-10 items-center text-sm text-white/70 transition-colors hover:text-[#f0b750] lg:min-h-[1.25rem] lg:text-[.56rem]">{c('And More...', 'والمزيد...')}</a>
           </div>
-          <div className="border-[#78839a]/35 lg:border-s lg:ps-[1.4rem]">
-            <h2 className="mb-[.5rem] text-sm font-bold lg:text-[.63rem]">{c('Stay Connected', 'ابقَ على تواصل')}</h2>
-            <ul className="flex flex-wrap items-center gap-[.55rem]">
-              {social.map(([icon, name, url]) => <li key={icon}>{url ? <a href={url} aria-label={name} className="grid size-11 place-items-center rounded-full text-white/80 transition-colors hover:bg-white/10 hover:text-[#f0b750] lg:size-[1.65rem]"><Icon name={icon} className="size-4 lg:size-[.92rem]" /></a> : <span role="img" aria-label={`${name} — ${c('link unavailable', 'الرابط غير متوفر')}`}><Icon name={icon} className="size-4 lg:size-[.92rem]" /></span>}</li>)}
+          <div className="border-white/10 sm:border-s sm:ps-5 lg:ps-[1.5rem]">
+            <h2 className="mb-2 text-sm font-bold lg:mb-[.7rem] lg:text-[.63rem]">{c('Stay Connected', 'ابقَ على تواصل')}</h2>
+            <ul className="flex flex-wrap items-center gap-2">
+              {social.map(([icon, name, url]) => <li key={icon}>{url ? <a href={url} aria-label={name} className="grid size-10 place-items-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-white/35 hover:bg-white/10 hover:text-[#f0b750] lg:size-[1.8rem]"><Icon name={icon} className="size-4 lg:size-[.9rem]" /></a> : <span role="img" aria-label={`${name} — ${c('link unavailable', 'الرابط غير متوفر')}`} className="grid size-10 place-items-center rounded-full border border-white/10 text-white/70 lg:size-[1.8rem]"><Icon name={icon} className="size-4 lg:size-[.9rem]" /></span>}</li>)}
             </ul>
           </div>
-          <div className="flex flex-col items-start justify-between gap-3 border-[#78839a]/35 lg:min-h-[4.4rem] lg:items-end lg:border-s lg:ps-[1.4rem]">
-            {languageButton()}<small className="text-xs leading-relaxed text-white/60 lg:text-right lg:text-[.48rem]">© {new Date().getFullYear()} NexFix. {c('All rights reserved.', 'جميع الحقوق محفوظة.')}</small>
-          </div>
+        </div>
+        <div className="flex flex-col gap-2 border-t border-white/10 pt-4 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between lg:pt-[1rem] lg:text-[.48rem]">
+          <small>© {new Date().getFullYear()} NexFix. {c('All rights reserved.', 'جميع الحقوق محفوظة.')}</small>
+          <a href="#home" onClick={() => goTo('home')} className="w-fit transition-colors hover:text-[#f0b750]">{c('Back to top ↑', 'العودة إلى الأعلى ↑')}</a>
         </div>
       </div>
-      <div aria-hidden="true" className="h-[1rem] border-t border-white/[.06] lg:h-[1.25rem]" />
     </footer>
     <dialog ref={panel} aria-labelledby="dialog-title" onClose={closeDialog} onClick={(event) => { if (event.target === event.currentTarget) closeDialog() }} onKeyDown={(event) => {
       if (overlay?.kind !== 'project') return
