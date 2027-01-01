@@ -53,6 +53,7 @@ function configuredUrl(value: string | undefined) {
 const contact = configuredUrl(import.meta.env.VITE_NEXFIX_CONTACT_URL) ?? '#contact'
 const whatsapp = 'https://wa.me/966509346740?text=Hello%20NexFix%20Team%2C%20I%20would%20like%20to%20enquire%20about%20your%20services.'
 const email = 'info@nexfix.sa'
+const ecosystemUrl = 'https://globalnexfix.com/'
 const story = configuredUrl(import.meta.env.VITE_NEXFIX_STORY_URL)
 const social = [
   ['linkedin', 'LinkedIn', configuredUrl(import.meta.env.VITE_NEXFIX_LINKEDIN_URL)],
@@ -285,13 +286,19 @@ export default function App() {
             <p className={`${body} max-w-[19rem] leading-[1.5]`}>{c('From digital solutions to construction, we provide integrated services to empower businesses and build a stronger future in Saudi Arabia.', 'من الحلول الرقمية إلى البناء، نقدم خدمات متكاملة لتمكين الأعمال وبناء مستقبل أقوى في المملكة العربية السعودية.')}</p>
           </div>
           <ul className="motion-stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.02fr_.99fr_1.02fr] lg:gap-x-[1rem] lg:gap-y-[.85rem]">
-            {divisions.map(([name, desc, alt], index) => <li data-reveal key={name[0]} className="min-w-0">
-              <button type="button" onClick={() => setOverlay({ kind: 'division', index })} className="group grid h-full min-h-[7rem] w-full cursor-pointer grid-cols-[36%_1fr_auto] items-center gap-2 rounded-[.52rem] border border-[#e1e7f1] bg-[linear-gradient(135deg,#f9faff,#eef2fa)] pe-[.48rem] text-start shadow-[0_1px_6px_#28476d12] transition duration-300 hover:-translate-y-1 hover:border-[#9eb0cf] hover:shadow-[0_12px_28px_#28476d24] lg:h-[5.75rem] lg:min-h-0 lg:grid-cols-[42%_1fr_auto] lg:gap-[.68rem]">
+            {divisions.map(([name, desc, alt], index) => {
+              const cardContent = <>
                 <Photo file={tile(index)} width={380} height={212} alt={t(alt)} className="h-full min-h-0 w-full rounded-[.35rem] object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
                 <span className="min-w-0 py-1"><span className="block text-sm leading-[1.06] font-extrabold lg:text-[.72rem] lg:whitespace-pre-line">{t(name)}</span><span className="mt-[.22rem] block text-sm leading-[1.12] lg:text-[.655rem] lg:whitespace-pre-line">{t(desc)}</span></span>
                 <span className="grid size-[1rem] place-items-center rounded-full bg-[#092145] text-white group-hover:bg-[#be0928]"><Icon name="arrow" className="size-[.62rem] rtl:rotate-180" /></span>
-              </button>
-            </li>)}
+              </>
+              const cardClass = "group grid h-full min-h-[7rem] w-full cursor-pointer grid-cols-[36%_1fr_auto] items-center gap-2 rounded-[.52rem] border border-[#e1e7f1] bg-[linear-gradient(135deg,#f9faff,#eef2fa)] pe-[.48rem] text-start shadow-[0_1px_6px_#28476d12] transition duration-300 hover:-translate-y-1 hover:border-[#9eb0cf] hover:shadow-[0_12px_28px_#28476d24] lg:h-[5.75rem] lg:min-h-0 lg:grid-cols-[42%_1fr_auto] lg:gap-[.68rem]"
+              return <li data-reveal key={name[0]} className="min-w-0">
+                {index === 0
+                  ? <a href={ecosystemUrl} target="_blank" rel="noopener noreferrer" className={cardClass}>{cardContent}</a>
+                  : <button type="button" onClick={() => setOverlay({ kind: 'division', index })} className={cardClass}>{cardContent}</button>}
+              </li>
+            })}
           </ul>
         </div>
       </section>
@@ -435,7 +442,9 @@ export default function App() {
           </div>
           <div data-reveal className="flex flex-col items-start border-white/10 sm:border-s sm:ps-5 lg:ps-[1.5rem]">
             <h2 className="mb-2 text-sm font-bold lg:mb-[.55rem] lg:text-[.63rem]">{c('Our Divisions', 'قطاعاتنا')}</h2>
-            {divisions.slice(0, 3).map(([name], index) => <button type="button" key={name[0]} onClick={() => setOverlay({ kind: 'division', index })} className="flex min-h-10 cursor-pointer items-center text-start text-sm text-white/70 transition-colors hover:text-[#f0b750] lg:min-h-[1.25rem] lg:text-[.56rem]">{t(name).replace('\n', ' ')}</button>)}
+            {divisions.slice(0, 3).map(([name], index) => index === 0
+              ? <a key={name[0]} href={ecosystemUrl} target="_blank" rel="noopener noreferrer" className="flex min-h-10 items-center text-start text-sm text-white/70 transition-colors hover:text-[#f0b750] lg:min-h-[1.25rem] lg:text-[.56rem]">{t(name).replace('\n', ' ')}</a>
+              : <button type="button" key={name[0]} onClick={() => setOverlay({ kind: 'division', index })} className="flex min-h-10 cursor-pointer items-center text-start text-sm text-white/70 transition-colors hover:text-[#f0b750] lg:min-h-[1.25rem] lg:text-[.56rem]">{t(name).replace('\n', ' ')}</button>)}
             <a href="#business" onClick={() => goTo('business')} className="flex min-h-10 items-center text-sm text-white/70 transition-colors hover:text-[#f0b750] lg:min-h-[1.25rem] lg:text-[.56rem]">{c('And More...', 'والمزيد...')}</a>
           </div>
           <div data-reveal className="border-white/10 sm:border-s sm:ps-5 lg:ps-[1.5rem]">
