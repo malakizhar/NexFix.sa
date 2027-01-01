@@ -51,7 +51,8 @@ function configuredUrl(value: string | undefined) {
   } catch { return undefined }
 }
 const contact = configuredUrl(import.meta.env.VITE_NEXFIX_CONTACT_URL) ?? '#contact'
-const whatsapp = configuredUrl(import.meta.env.VITE_NEXFIX_WHATSAPP_URL)
+const whatsapp = 'https://wa.me/966509346740?text=Hello%20NexFix%20Team%2C%20I%20would%20like%20to%20enquire%20about%20your%20services.'
+const email = 'info@nexfix.sa'
 const story = configuredUrl(import.meta.env.VITE_NEXFIX_STORY_URL)
 const social = [
   ['linkedin', 'LinkedIn', configuredUrl(import.meta.env.VITE_NEXFIX_LINKEDIN_URL)],
@@ -74,6 +75,8 @@ function Icon({ name, className = 'size-4' }: { name: string; className?: string
     menu: <path d="M3 6h18M3 12h18M3 18h18" />,
     close: <path d="m5 5 14 14M19 5 5 19" />,
     globe: <><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18m-16-5h14M5 17h14" /></>,
+    email: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></>,
+    pin: <><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
     whatsapp: <><path d="M3 21l1.4-5A9 9 0 1 1 8 20l-5 1Z" /><path fill="currentColor" stroke="none" d="M9 7 7 8c-.8 2.2 3.6 7.4 7.1 8.1l2-1.2.1-1.5-2.8-1.4-1 1c-1.7-.6-2.9-1.8-3.3-3.1l1-1Z" /></>,
     gear: <><path fill="currentColor" stroke="none" d="m9.5 2-.6 3-1.5.7L4.8 4l-2.4 2.4 1.7 2.5-.7 1.6-3 .6v3.3l3 .6.7 1.6-1.7 2.5 2.4 2.4 2.6-1.7 1.5.7.6 3h3.4l.6-3 1.5-.7 2.6 1.7 2.4-2.4-1.7-2.5.7-1.6 3-.6v-3.3l-3-.6-.7-1.6 1.7-2.5L17.6 4 15 5.7 13.5 5l-.6-3Zm1.7 6.7a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z" /></>,
     shield: <path fill="currentColor" fillRule="evenodd" stroke="none" d="M12 1 22 5v6c0 6-3 10-10 13C5 21 2 17 2 11V5Zm-2 13.9 7-7-1.7-1.7-5.3 5.3-2.3-2.3-1.7 1.7Z" />,
@@ -147,6 +150,7 @@ export default function App() {
   const [partnerStart, setPartnerStart] = useState(0)
   const [overlay, setOverlay] = useState<Overlay>(null)
   const [video, setVideo] = useState(false)
+  const [formFeedback, setFormFeedback] = useState(false)
   const panel = useRef<HTMLDialogElement>(null)
   const mobileToggle = useRef<HTMLButtonElement>(null)
   const mobileNav = useRef<HTMLElement>(null)
@@ -336,7 +340,7 @@ export default function App() {
           </div>
         </div>
       </section>
-      <section id="contact" tabIndex={-1} className="relative isolate scroll-mt-16 overflow-hidden bg-[#0a1c38] text-white">
+      <section id="grow-together" className="relative isolate overflow-hidden bg-[#0a1c38] text-white">
         <Photo file="cta" alt={c('Riyadh skyline and a modern curved-roof building at dusk', 'أفق الرياض ومبنى حديث بسقف منحني وقت الغروب')} width={1536} height={428} className="absolute inset-0 -z-20 size-full object-cover object-[center_55%]" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#071630_0%,#071630e6_27%,#07163074_61%,#07163008)] rtl:-scale-x-100" />
         <div className={`${shell} py-10 sm:py-12 lg:py-[4.5rem]`}>
@@ -344,8 +348,56 @@ export default function App() {
           <div><h2 className="font-display text-2xl leading-tight font-extrabold tracking-[-.025em] lg:text-[1.35rem]">{c('Ready to Grow Together?', 'هل أنت مستعد للنمو معنا؟')}</h2><p className="mt-[.24rem] text-sm font-medium lg:text-[.71rem]">{c('Let’s build your next success story with NexFix.', 'لنصنع قصة نجاحك القادمة مع NexFix.')}</p></div>
           <div className="flex flex-wrap items-center gap-x-[1.35rem] gap-y-2">
             {primary('lg:h-[1.93rem] lg:px-[1.45rem]')}
-            {whatsapp ? <a href={whatsapp} className="inline-flex min-h-11 items-center gap-[.45rem] text-sm font-bold lg:text-[.6rem]"><span className="grid size-[1.9rem] place-items-center rounded-full border border-white bg-[#0b4d46]/70"><Icon name="whatsapp" className="size-[.97rem]" /></span>{c('Chat on WhatsApp', 'تحدث عبر واتساب')}</a> : unavailable(c('Chat on WhatsApp', 'تحدث عبر واتساب'), 'whatsapp')}
+            {whatsapp ? <a href={whatsapp} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-[.45rem] text-sm font-bold lg:text-[.6rem]"><span className="grid size-[1.9rem] place-items-center rounded-full border border-white bg-[#0b4d46]/70"><Icon name="whatsapp" className="size-[.97rem]" /></span>{c('Chat on WhatsApp', 'تحدث عبر واتساب')}</a> : unavailable(c('Chat on WhatsApp', 'تحدث عبر واتساب'), 'whatsapp')}
           </div>
+          </div>
+        </div>
+      </section>
+      <section id="contact" tabIndex={-1} className="scroll-mt-16 bg-[linear-gradient(145deg,#f8faff,#edf1f8)]">
+        <div className={`${shell} py-6 sm:py-8 lg:py-[2.5rem]`}>
+          <div className="mx-auto max-w-[72rem]">
+            <div className="mb-5 max-w-[38rem] sm:mb-6 lg:mb-[1.25rem]">
+              <Eyebrow>{c('Contact NexFix', 'تواصل مع NexFix')}</Eyebrow>
+              <h2 className="mt-2 font-display text-3xl leading-[1.05] font-extrabold tracking-[-.03em] lg:text-[2rem]">{c("Let's Talk About Your Next Project", 'لنتحدث عن مشروعك القادم')}</h2>
+              <p className="mt-3 max-w-[36rem] text-sm leading-relaxed text-[#42526b] lg:mt-[.7rem] lg:text-[.67rem]">{c('Whether you need construction services, equipment solutions, technology or business advisory, our team is ready to help you move forward.', 'سواء كنت بحاجة إلى خدمات البناء أو حلول المعدات أو التقنية أو استشارات الأعمال، فريقنا مستعد لمساعدتك على التقدم.')}</p>
+            </div>
+            <div className="grid gap-6 lg:grid-cols-[.82fr_1.18fr] lg:gap-[2rem]">
+              <div className="grid gap-3 lg:grid-cols-1 lg:gap-[.55rem]">
+                <a href={`https://${'wa.me'}/966509346740?text=Hello%20NexFix%20Team%2C%20I%20would%20like%20to%20enquire%20about%20your%20services.`} target="_blank" rel="noreferrer" className="group flex min-h-[4.7rem] items-center gap-3 rounded-xl border border-[#dce3ef] bg-white px-3 py-3 shadow-[0_8px_28px_#102a5010] transition duration-200 hover:-translate-y-0.5 hover:border-[#b9c7dc] hover:shadow-[0_14px_34px_#102a5018] lg:min-h-[4.7rem] lg:px-[1rem]">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#be0928]/10 text-[#be0928]"><Icon name="whatsapp" className="size-5" /></span>
+                  <span className="min-w-0"><span className="block text-xs font-bold tracking-wide text-[#617089]">WhatsApp</span><span dir="ltr" className="mt-1 block text-base font-bold text-[#092146] lg:text-[.72rem]">+966 50 934 6740</span></span>
+                  <Icon name="arrow" className="ms-auto size-4 text-[#be0928] transition-transform group-hover:translate-x-1 rtl:rotate-180" />
+                </a>
+                <a href={`mailto:${email}`} className="group flex min-h-[4.7rem] items-center gap-3 rounded-xl border border-[#dce3ef] bg-white px-3 py-3 shadow-[0_8px_28px_#102a5010] transition duration-200 hover:-translate-y-0.5 hover:border-[#b9c7dc] hover:shadow-[0_14px_34px_#102a5018] lg:min-h-[4.7rem] lg:px-[1rem]">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#be0928]/10 text-[#be0928]"><Icon name="email" className="size-5" /></span>
+                  <span className="min-w-0"><span className="block text-xs font-bold tracking-wide text-[#617089]">{c('Email', 'البريد الإلكتروني')}</span><span dir="ltr" className="mt-1 block break-all text-base font-bold text-[#092146] lg:text-[.72rem]">{email}</span></span>
+                  <Icon name="arrow" className="ms-auto size-4 shrink-0 text-[#be0928] transition-transform group-hover:translate-x-1 rtl:rotate-180" />
+                </a>
+                <div className="flex min-h-[4.7rem] items-center gap-3 rounded-xl border border-[#dce3ef] bg-white px-3 py-3 shadow-[0_8px_28px_#102a5010] lg:min-h-[4.7rem] lg:px-[1rem]">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#be0928]/10 text-[#be0928]"><Icon name="pin" className="size-5" /></span>
+                  <span><span className="block text-xs font-bold tracking-wide text-[#617089]">{c('Our Locations', 'مواقعنا')}</span><span className="mt-1 block text-base font-bold text-[#092146] lg:text-[.72rem]">Riyadh <span className="px-1 text-[#c99749]">|</span> Jeddah <span className="px-1 text-[#c99749]">|</span> Al Qassim</span></span>
+                </div>
+              </div>
+              <form noValidate={false} onSubmit={(event) => { event.preventDefault(); setFormFeedback(true) }} className="rounded-xl border border-[#dce3ef] bg-white p-4 shadow-[0_12px_36px_#102a5012] sm:p-5 lg:p-[1.15rem]">
+                <div className="mb-3 flex items-center gap-3 border-b border-[#e7ebf2] pb-3 lg:mb-[.7rem] lg:pb-[.6rem]">
+                  <span className="h-6 w-1 rounded-full bg-[#be0928]" />
+                  <h3 className="font-display text-lg font-extrabold text-[#092146] lg:text-[.9rem]">{c('Send an Enquiry', 'أرسل استفسارك')}</h3>
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2 lg:gap-[.55rem]">
+                  <label className="grid gap-1 text-xs font-bold text-[#263a58] lg:gap-[.28rem] lg:text-[.55rem]">{c('Full Name', 'الاسم الكامل')}<input name="name" autoComplete="name" required className="min-h-10 rounded-md border border-[#d6deeb] bg-[#fbfcfe] px-3 font-normal outline-none transition focus:border-[#9eafca] focus:bg-white lg:min-h-[2rem] lg:px-[.55rem]" /></label>
+                  <label className="grid gap-1 text-xs font-bold text-[#263a58] lg:gap-[.28rem] lg:text-[.55rem]">{c('Company Name', 'اسم الشركة')}<input name="company" autoComplete="organization" className="min-h-10 rounded-md border border-[#d6deeb] bg-[#fbfcfe] px-3 font-normal outline-none transition focus:border-[#9eafca] focus:bg-white lg:min-h-[2rem] lg:px-[.55rem]" /></label>
+                  <label className="grid gap-1 text-xs font-bold text-[#263a58] lg:gap-[.28rem] lg:text-[.55rem]">{c('Email Address', 'البريد الإلكتروني')}<input name="email" type="email" autoComplete="email" required className="min-h-10 rounded-md border border-[#d6deeb] bg-[#fbfcfe] px-3 font-normal outline-none transition focus:border-[#9eafca] focus:bg-white lg:min-h-[2rem] lg:px-[.55rem]" /></label>
+                  <label className="grid gap-1 text-xs font-bold text-[#263a58] lg:gap-[.28rem] lg:text-[.55rem]">{c('Phone Number', 'رقم الهاتف')}<input name="phone" type="tel" autoComplete="tel" pattern="[+()0-9\s-]{7,20}" title={c('Enter a valid phone number.', 'أدخل رقم هاتف صحيحًا.')} required className="min-h-10 rounded-md border border-[#d6deeb] bg-[#fbfcfe] px-3 font-normal outline-none transition focus:border-[#9eafca] focus:bg-white lg:min-h-[2rem] lg:px-[.55rem]" /></label>
+                  <label className="grid gap-1 text-xs font-bold text-[#263a58] sm:col-span-2 lg:gap-[.28rem] lg:text-[.55rem]">{c('Business Division', 'قطاع الأعمال')}<select name="division" required defaultValue="" className="min-h-10 rounded-md border border-[#d6deeb] bg-[#fbfcfe] px-3 font-normal outline-none transition focus:border-[#9eafca] focus:bg-white lg:min-h-[2rem] lg:px-[.55rem]"><option value="" disabled>{c('Select a division', 'اختر قطاعًا')}</option>{divisions.map(([name]) => <option key={name[0]} value={name[0]}>{t(name).replace('\n', ' ')}</option>)}<option value="other">{c('Other', 'أخرى')}</option></select></label>
+                  <label className="grid gap-1 text-xs font-bold text-[#263a58] sm:col-span-2 lg:gap-[.28rem] lg:text-[.55rem]">{c('Subject', 'الموضوع')}<input name="subject" required className="min-h-10 rounded-md border border-[#d6deeb] bg-[#fbfcfe] px-3 font-normal outline-none transition focus:border-[#9eafca] focus:bg-white lg:min-h-[2rem] lg:px-[.55rem]" /></label>
+                  <label className="grid gap-1 text-xs font-bold text-[#263a58] sm:col-span-2 lg:gap-[.28rem] lg:text-[.55rem]">{c('Message', 'الرسالة')}<textarea name="message" required rows={3} className="min-h-24 resize-y rounded-md border border-[#d6deeb] bg-[#fbfcfe] px-3 py-2 font-normal outline-none transition focus:border-[#9eafca] focus:bg-white lg:min-h-[4rem] lg:px-[.55rem] lg:py-[.4rem]" /></label>
+                </div>
+                <div className="mt-4 flex flex-col items-start gap-2 lg:mt-[.7rem]">
+                  <button type="submit" className={`${red} min-h-11 px-6 lg:px-[1rem]`}>{c('Submit Enquiry', 'إرسال الاستفسار')}<Icon name="arrow" className="size-4 rtl:rotate-180" /></button>
+                  {formFeedback && <p role="alert" className="text-sm leading-relaxed text-[#8e1730] lg:text-[.55rem]">{c('Your details are not sent yet because this site has no enquiry form service configured. Please contact us by email or WhatsApp using the links provided.', 'لم يتم إرسال بياناتك لعدم إعداد خدمة استقبال النماذج في هذا الموقع. يرجى التواصل معنا عبر البريد الإلكتروني أو واتساب من الروابط أعلاه.')}</p>}
+                </div>
+              </form>
+            </div>
           </div>
         </div>
       </section>
