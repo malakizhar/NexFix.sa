@@ -1,1 +1,11 @@
-{}
+{
+  "title": "NexFix — One Group. Multiple Solutions.",
+  "description": "NexFix is a diversified Saudi-focused business group delivering integrated solutions across construction, technology, industry and more.",
+  "language": "en",
+  "icons": {
+    "icon": "/favicon.png"
+  },
+  "openGraph": {
+    "image": "https://www.nexfix.sa/nexfix/hero.webp"
+  }
+}

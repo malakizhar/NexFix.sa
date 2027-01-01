@@ -11,9 +11,10 @@ The linked Figma node (`3:2`) contains one flattened 1024 × 1536 reference. It 
 | NexFix wordmark, partner marks, skyline silhouettes, background map and symbols | JSX vector and text approximations |
 | Reference type and Arabic locale | Inter, Roboto, and Noto Sans Arabic; Arabic translations are local to the homepage |
 
-No previous localization or destination configuration was present in this workspace. The contact CTA falls back to the existing footer anchor. The story, WhatsApp, and social labels remain non-interactive until their original HTTPS destinations are provided as public build-time variables:
+The contact CTA falls back to the in-page Contact section. WhatsApp and email use the configured NexFix contact details directly in the site. Optional destinations can be supplied as public build-time variables (all `VITE_` values are included in client-side code, so never put secrets in them):
 
-- `VITE_NEXFIX_CONTACT_URL`
-- `VITE_NEXFIX_WHATSAPP_URL`
-- `VITE_NEXFIX_STORY_URL` (direct, browser-playable video)
-- `VITE_NEXFIX_LINKEDIN_URL`, `VITE_NEXFIX_YOUTUBE_URL`, `VITE_NEXFIX_X_URL`, `VITE_NEXFIX_INSTAGRAM_URL`
+- `VITE_NEXFIX_CONTACT_URL` (optional HTTPS override for the contact CTA)
+- `VITE_NEXFIX_STORY_URL` (optional direct, browser-playable video)
+- `VITE_NEXFIX_LINKEDIN_URL`, `VITE_NEXFIX_YOUTUBE_URL`, `VITE_NEXFIX_X_URL`, `VITE_NEXFIX_INSTAGRAM_URL` (optional social destinations)
+
+The Figma preview-only `FIGMA_PUBLIC_URL` variable changes Vite's asset base path; leave it unset on Vercel.
